@@ -1,0 +1,98 @@
+.post-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-date { font-size: 12px; color: #999; }
+
+.post-delete {
+  font-size: 12px;
+  color: #999;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.post-delete:hover { background: #fdeaea; color: #c0392b; }
+.post-delete:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.post-engage {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.engage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #777;
+}
+.engage-btn:hover { background: #faf5f7; }
+.engage-btn.liked { color: #d6456f; background: #fcecf1; }
+.engage-btn.open { background: #f3f3f5; color: #444; }
+
+.comments { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.comment-row { display: flex; gap: 10px; align-items: flex-start; }
+
+.comment-bubble {
+  background: #f8f8fa;
+  border-radius: 14px;
+  padding: 8px 14px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #999;
+}
+
+.comment-meta a {
+  color: #262626;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.comment-text {
+  font-size: 13px;
+  margin-top: 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-delete { font-size: 11px; color: #aaa; padding: 0; }
+.comment-delete:hover { color: #c0392b; }
+
+.comment-form { display: flex; gap: 8px; margin-top: 4px; }
+
+.comment-form input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 20px;
+  background: #f8f8fa;
+  font-size: 13px;
+  outline: none;
+}
+
+.comment-form button {
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: #df809a;
+  color: white;
+  font-size: 13px;
+}
+.comment-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.comments-note { font-size: 12px; color: #999; text-align: left; }

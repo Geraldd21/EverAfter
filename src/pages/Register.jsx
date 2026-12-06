@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import "./Register.css";
+import "./Safety.css";
 
 function Register() {
   const [displayName, setDisplayName] = useState("");
@@ -10,6 +11,7 @@ function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [accountType, setAccountType] = useState("couple");
+  const [agreed, setAgreed] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -18,6 +20,11 @@ function Register() {
 
     if (password !== confirmPassword) {
       setMessage("Passwords do not match!");
+      return;
+    }
+
+    if (!agreed) {
+      setMessage("Please accept the Terms of Service and Privacy Policy.");
       return;
     }
 
@@ -131,6 +138,20 @@ function Register() {
                   <option value="supplier">Wedding Supplier</option>
                 </select>
               </label>
+
+              <div className="terms-check">
+                <input
+                  type="checkbox"
+                  id="agree-terms"
+                  checked={agreed}
+                  onChange={(e) => setAgreed(e.target.checked)}
+                />
+                <span>
+                  I am 18 or older and agree to the{" "}
+                  <Link to="/terms" target="_blank">Terms of Service</Link> and{" "}
+                  <Link to="/privacy" target="_blank">Privacy Policy</Link>.
+                </span>
+              </div>
 
               <button
                 type="submit"

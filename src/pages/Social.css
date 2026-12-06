@@ -1,0 +1,121 @@
+/* Shared by Contacts, Profile (follow bits) and the Home feed tabs */
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #eeeeee;
+  color: #555;
+  font-size: 13px;
+}
+.chip:hover { border-color: #e88da5; }
+.chip.active { background: #fcecf1; border-color: #e88da5; color: #c75d7d; }
+
+.feed-tabs { display: flex; gap: 8px; }
+
+.follow-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #df809a;
+  color: white;
+  white-space: nowrap;
+}
+.follow-btn:hover { background: #c96784; }
+.follow-btn.following { background: #f3f3f5; color: #555; }
+.follow-btn.following:hover { background: #fdeaea; color: #c0392b; }
+.follow-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.profile-stats { font-size: 13px; color: #888; margin: 6px 0 12px; }
+.profile-stats strong { color: #262626; }
+
+.contacts-main {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 0 20px;
+  text-align: left;
+}
+.contacts-main h2 { font-size: 24px; margin-bottom: 4px; }
+.contacts-sub { color: #888; font-size: 14px; margin-bottom: 20px; }
+.contacts-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+
+.contacts-search {
+  width: 100%;
+  max-width: 460px;
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: 1px solid #eeeeee;
+  background: white;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.contacts-list { display: flex; flex-direction: column; gap: 12px; }
+
+.person-row {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.person-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.person-text { min-width: 0; }
+.person-text h4 { font-size: 15px; margin-bottom: 3px; }
+.person-type { font-size: 12px; color: #c75d7d; }
+.person-bio {
+  font-size: 13px;
+  color: #888;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contacts-empty {
+  background: white;
+  border-radius: 12px;
+  padding: 36px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ---- messaging bits ---- */
+.unread-badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  border-radius: 10px;
+  background: #df809a;
+  color: white;
+  font-size: 11px;
+  text-align: center;
+}
+
+.msg-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: white;
+  color: #c75d7d;
+  border: 1px solid #e88da5;
+  white-space: nowrap;
+}
+.msg-btn:hover { background: #fcecf1; }
+.msg-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.profile-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }

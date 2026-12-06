@@ -1,0 +1,136 @@
+.profile-main {
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-info h2 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.profile-type {
+  font-size: 13px;
+  color: #c75d7d;
+  margin-bottom: 10px;
+}
+
+.profile-bio {
+  font-size: 14px;
+  color: #555;
+  white-space: pre-wrap;
+}
+
+.profile-bio.empty {
+  color: #aaa;
+}
+
+.profile-edit-btn,
+.profile-save-btn,
+.profile-cancel-btn {
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.profile-edit-btn,
+.profile-save-btn {
+  background: #df809a;
+  color: white;
+}
+
+.profile-edit-btn:hover,
+.profile-save-btn:hover {
+  background: #c96784;
+}
+
+.profile-cancel-btn {
+  background: #f3f3f5;
+  color: #555;
+  margin-left: 10px;
+}
+
+.profile-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+.profile-form input[type="text"],
+.profile-form textarea {
+  padding: 11px 14px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  background: #f8f8fa;
+  font: inherit;
+  font-size: 14px;
+  color: #262626;
+  outline: none;
+}
+
+.profile-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.profile-form .hint {
+  font-size: 12px;
+  color: #999;
+  align-self: flex-end;
+}
+
+.profile-avatar-edit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile-message {
+  font-size: 13px;
+  color: #c75d7d;
+  margin-top: 12px;
+}
+
+.profile-section-title {
+  font-size: 15px;
+  color: #262626;
+}
+
+.profile-empty {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  color: #888;
+  font-size: 14px;
+  text-align: center;
+}

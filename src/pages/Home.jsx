@@ -1,196 +1,274 @@
 import "./Home.css";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import "./Social.css";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Avatar from "../components/Avatar";
+import PostCard from "../components/PostCard";
+import { POST_SELECT, fetchLikedPostIds } from "../lib/posts";
+import { useUnreadMessages } from "../lib/useUnreadMessages";
+import { categoryEmoji } from "../lib/listings";
 
+const BUCKET = "post-media";
+const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
+/**
+ * Uploads an optional file, then inserts the post row.
+ * If the insert fails after the upload succeeded, the uploaded file is
+ * removed so it does not stay orphaned in storage.
+ * Returns { error } (error is a message string or null).
+ */
+async function createPostWithMedia({ userId, caption, file }) {
+  let filePath = null;
+  let mediaType = null;
+
+  if (file) {
+    const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
+    filePath = `${userId}/${Date.now()}-${safeName}`;
+    mediaType = file.type.startsWith("video/") ? "video" : "image";
+
+    const { error: uploadError } = await supabase.storage
+      .from(BUCKET)
+      .upload(filePath, file);
+
+    if (uploadError) return { error: uploadError.message };
+  }
+
+  const { error: insertError } = await supabase.from("posts").insert([
+    {
+      user_id: userId,
+      caption: caption.trim(),
+      media_url: filePath,
+      media_type: mediaType,
+    },
+  ]);
+
+  if (insertError) {
+    // Roll back the upload so we don't leave an orphaned file behind
+    if (filePath) {
+      const { error: removeError } = await supabase.storage
+        .from(BUCKET)
+        .remove([filePath]);
+      if (removeError) {
+        console.error("Could not clean up uploaded file:", removeError.message);
+      }
+    }
+    return { error: insertError.message };
+  }
+
+  return { error: null };
+}
 
 function Home() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  const unreadCount = useUnreadMessages();
 
-        async function handleLogout() {
-        const { error } = await supabase.auth.signOut();
+  const [caption, setCaption] = useState("");
+  const [posting, setPosting] = useState(false);
 
-        if (error) {
-            alert(error.message);
-            return;
-        }
+  const [posts, setPosts] = useState([]);
+  const [loadingPosts, setLoadingPosts] = useState(true);
 
-        navigate("/login");
-        }
-            const [caption, setCaption] = useState("");
-            const [posting, setPosting] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
 
-            const [posts, setPosts] = useState([]);
-            const [loadingPosts, setLoadingPosts] = useState(true);
+  const [showMediaComposer, setShowMediaComposer] = useState(false);
+  const [mediaCaption, setMediaCaption] = useState("");
 
-            const [selectedFile, setSelectedFile] = useState(null);
+  // Logged-in user's own name + picture (for the navbar / composer avatar)
+  const [myName, setMyName] = useState("");
+  const [myAvatarUrl, setMyAvatarUrl] = useState(null);
 
-            const [showMediaComposer, setShowMediaComposer] = useState(false);
-            const [mediaCaption, setMediaCaption] = useState("");
+  // Latest supplier listings for the right sidebar
+  const [featured, setFeatured] = useState([]);
 
-            useEffect(() => {
-            fetchPosts();
-            }, []);
+  // "all" = everyone's posts, "following" = you + people you follow
+  const [feedMode, setFeedMode] = useState("all");
+  const [meId, setMeId] = useState(null);
+  const [likedIds, setLikedIds] = useState(new Set());
+  const latestFeedRequest = useRef(0);
 
-            async function fetchPosts() {
-            const { data, error } = await supabase
-                .from("posts")
-                .select(`
-                *,
-                profiles (
-                    display_name,
-                    avatar_url,
-                    account_type
-                )
-                `)
-                .order("created_at", { ascending: false });
+  useEffect(() => {
+    loadMyProfile();
+    loadFeatured();
+  }, []);
 
-            if (error) {
-                console.error("Error loading posts:", error.message);
-            } else {
-                setPosts(data);
-            }
+  useEffect(() => {
+    fetchPosts();
+  }, [feedMode]);
 
-            setLoadingPosts(false);
-            }
+  async function loadMyProfile() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("display_name, avatar_url")
+      .eq("id", user.id)
+      .maybeSingle();
 
-                
-                async function handleCreatePost() {
-                if (!caption.trim() && !selectedFile) {
-                    alert("Please write a caption or select a photo.");
-                    return;
-                }
+    setMyName(
+      profile?.display_name?.trim() ||
+        user.user_metadata?.display_name?.trim() ||
+        user.email ||
+        ""
+    );
+    setMyAvatarUrl(profile?.avatar_url || null);
+  }
 
-                setPosting(true);
+  async function loadFeatured() {
+    const { data, error } = await supabase
+      .from("listings")
+      .select("id, title, category, location")
+      .order("created_at", { ascending: false })
+      .limit(3);
 
-                const { data: { user } } = await supabase.auth.getUser();
+    if (error) {
+      console.error("Error loading suppliers:", error.message);
+      return;
+    }
+    setFeatured(data);
+  }
 
-                if (!user) {
-                    alert("Please log in first.");
-                    setPosting(false);
-                    return;
-                }
+  async function handleLogout() {
+    const { error } = await supabase.auth.signOut();
 
-                let mediaUrl = null;
-                let mediaType = null;
+    if (error) {
+      alert(error.message);
+      return;
+    }
 
-                // Upload selected photo
-                if (selectedFile) {
-                    const fileName = selectedFile.name.replace(
-                    /[^a-zA-Z0-9.-]/g,
-                    "_"
-                    );
+    navigate("/login");
+  }
 
-                    const filePath = `${user.id}/${Date.now()}-${fileName}`;
+  async function fetchPosts() {
+    const requestId = ++latestFeedRequest.current;
+    setLoadingPosts(true);
 
-                    const { error: uploadError } = await supabase.storage
-                    .from("post-media")
-                    .upload(filePath, selectedFile);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      setLoadingPosts(false);
+      return;
+    }
 
-                    if (uploadError) {
-                    alert(uploadError.message);
-                    setPosting(false);
-                    return;
-                    }
+    let query = supabase
+      .from("posts")
+      .select(POST_SELECT)
+      .order("created_at", { ascending: false });
 
-                    mediaUrl = filePath;
-                    mediaType = "image";
-                }
+    if (feedMode === "following") {
+      const { data: follows, error: followsError } = await supabase
+        .from("follows")
+        .select("following_id")
+        .eq("follower_id", user.id);
 
-                // Save post information in database
-                const { error } = await supabase
-                    .from("posts")
-                    .insert([
-                    {
-                        user_id: user.id,
-                        caption: caption.trim(),
-                        media_url: mediaUrl,
-                        media_type: mediaType,
-                    },
-                    ]);
+      if (followsError) {
+        console.error("Error loading follows:", followsError.message);
+      }
 
-                if (error) {
-                    alert(error.message);
-                } else {
-                    setCaption("");
-                    setSelectedFile(null);
-                    await fetchPosts();
-                    alert("Post published successfully! ❤️");
-                }
+      const ids = [user.id, ...(follows || []).map((f) => f.following_id)];
+      query = query.in("user_id", ids);
+    }
 
-                setPosting(false);
-                }
+    const { data, error } = await query;
 
-                async function handlePublishMediaPost() {
-                    if (!selectedFile) {
-                        alert("Please select a photo or video.");
-                        return;
-                    }
+    // Ignore answers to older requests (e.g. user flipped the tab quickly)
+    if (requestId !== latestFeedRequest.current) return;
 
-                    if (selectedFile.size > 50 * 1024 * 1024) {
-                        alert("File must not exceed 50MB.");
-                        return;
-                    }
+    if (error) {
+      console.error("Error loading posts:", error.message);
+      setLoadingPosts(false);
+      return;
+    }
 
-                    setPosting(true);
+    const liked = await fetchLikedPostIds(user.id, data.map((post) => post.id));
+    if (requestId !== latestFeedRequest.current) return;
 
-                    const { data: { user } } = await supabase.auth.getUser();
+    setMeId(user.id);
+    setLikedIds(liked);
+    setPosts(data);
+    setLoadingPosts(false);
+  }
 
-                    if (!user) {
-                        alert("Please log in first.");
-                        setPosting(false);
-                        return;
-                    }
+  // "Create Post" button on the inline composer (caption and/or selected file)
+  async function handleCreatePost() {
+    if (!caption.trim() && !selectedFile) {
+      alert("Please write a caption or select a photo.");
+      return;
+    }
 
-                    const fileName = selectedFile.name.replace(
-                        /[^a-zA-Z0-9.-]/g,
-                        "_"
-                    );
+    if (selectedFile && selectedFile.size > MAX_FILE_SIZE) {
+      alert("File must not exceed 50MB.");
+      return;
+    }
 
-                    const filePath = `${user.id}/${Date.now()}-${fileName}`;
+    setPosting(true);
 
-                    const { error: uploadError } = await supabase.storage
-                        .from("post-media")
-                        .upload(filePath, selectedFile);
+    const { data: { user } } = await supabase.auth.getUser();
 
-                    if (uploadError) {
-                        alert(uploadError.message);
-                        setPosting(false);
-                        return;
-                    }
+    if (!user) {
+      alert("Please log in first.");
+      setPosting(false);
+      return;
+    }
 
-                    const mediaType = selectedFile.type.startsWith("video/")
-                        ? "video"
-                        : "image";
+    const { error } = await createPostWithMedia({
+      userId: user.id,
+      caption,
+      file: selectedFile,
+    });
 
-                    const { error } = await supabase
-                        .from("posts")
-                        .insert([{
-                        user_id: user.id,
-                        caption: mediaCaption.trim(),
-                        media_url: filePath,
-                        media_type: mediaType,
-                        }]);
+    if (error) {
+      alert(error);
+    } else {
+      setCaption("");
+      setSelectedFile(null);
+      await fetchPosts();
+      alert("Post published successfully! ❤️");
+    }
 
-                    if (error) {
-                        alert(error.message);
-                    } else {
-                        setSelectedFile(null);
-                        setMediaCaption("");
-                        setShowMediaComposer(false);
+    setPosting(false);
+  }
 
-                        await fetchPosts();
+  // "Create Post" button inside the media modal
+  async function handlePublishMediaPost() {
+    if (!selectedFile) {
+      alert("Please select a photo or video.");
+      return;
+    }
 
-                        alert("Media post published successfully! ❤️");
-                    }
+    if (selectedFile.size > MAX_FILE_SIZE) {
+      alert("File must not exceed 50MB.");
+      return;
+    }
 
-                    setPosting(false);
-                    }
+    setPosting(true);
 
+    const { data: { user } } = await supabase.auth.getUser();
 
+    if (!user) {
+      alert("Please log in first.");
+      setPosting(false);
+      return;
+    }
+
+    const { error } = await createPostWithMedia({
+      userId: user.id,
+      caption: mediaCaption,
+      file: selectedFile,
+    });
+
+    if (error) {
+      alert(error);
+    } else {
+      setSelectedFile(null);
+      setMediaCaption("");
+      setShowMediaComposer(false);
+      await fetchPosts();
+      alert("Media post published successfully! ❤️");
+    }
+
+    setPosting(false);
+  }
 
   return (
     <div className="home-container">
@@ -210,7 +288,13 @@ function Home() {
           <span>💬</span>
           <span><button onClick={handleLogout}>Logout</button>
       </span>
-          <div className="profile-avatar">G</div>
+          <div
+            onClick={() => navigate("/profile")}
+            style={{ cursor: "pointer" }}
+            title="My Profile"
+          >
+            <Avatar name={myName} url={myAvatarUrl} />
+          </div>
         </div>
       </header>
 
@@ -221,11 +305,15 @@ function Home() {
         <aside className="sidebar">
           <h3>Menu</h3>
 
-          <div className="menu-item active">🏠 News Feed</div>
+          <div className="menu-item active" onClick={() => navigate("/home")}>🏠 News Feed</div>
+          <div className="menu-item" onClick={() => navigate("/suppliers")}>🏢 Suppliers</div>
           <div className="menu-item">🎬 Videos</div>
-          <div className="menu-item">💐 Contacts</div>
-          <div className="menu-item">💬 Messages</div>
-          <div className="menu-item">👤 My Profile</div>
+          <div className="menu-item" onClick={() => navigate("/contacts")}>💐 Contacts</div>
+          <div className="menu-item" onClick={() => navigate("/messages")}>
+            💬 Messages
+            {unreadCount > 0 && <span className="unread-badge">{unreadCount}</span>}
+          </div>
+          <div className="menu-item" onClick={() => navigate("/profile")}>👤 My Profile</div>
 
           <hr />
 
@@ -242,15 +330,33 @@ function Home() {
             <p>Every love story deserves to be shared.</p>
           </div>
 
+          <div className="feed-tabs">
+            <button
+              className={`chip ${feedMode === "all" ? "active" : ""}`}
+              onClick={() => setFeedMode("all")}
+            >
+              All posts
+            </button>
+            <button
+              className={`chip ${feedMode === "following" ? "active" : ""}`}
+              onClick={() => setFeedMode("following")}
+            >
+              Following
+            </button>
+          </div>
+
           {/* Create Post */}
           <div className="create-post">
             <div className="create-post-top">
-              <div className="profile-avatar">G</div>
+              <Avatar name={myName} url={myAvatarUrl} />
               <input
                     type="text"
                     placeholder="Share your wedding moments..."
                     value={caption}
                     onChange={(e) => setCaption(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !posting) handleCreatePost();
+                    }}
                     />
             </div>
 
@@ -319,37 +425,23 @@ function Home() {
                 <p>Loading posts...</p>
                 ) : posts.length === 0 ? (
                 <div className="post-card">
-                    <p>No posts yet. Be the first to share a wedding moment! ❤️</p>
+                    <p>
+                      {feedMode === "following"
+                        ? "Nothing here yet. Follow people from the Contacts page to see their posts."
+                        : "No posts yet. Be the first to share a wedding moment! ❤️"}
+                    </p>
                 </div>
                 ) : (
                 posts.map((post) => (
-                    <div className="post-card" key={post.id}>
-                    <div className="post-header">
-                        <div className="profile-avatar">
-                        {post.profiles?.display_name?.charAt(0) || "U"}
-                        </div>
-
-                        <div>
-                        <h4>{post.profiles?.display_name || "EverAfter User"}</h4>
-                        <p>
-                            {post.profiles?.account_type === "supplier"
-                            ? "Wedding Supplier"
-                            : "Couple"}
-                        </p>
-                        </div>
-                    </div>
-
-                    <p className="post-caption">{post.caption}</p>
-                    
-                    {post.media_url && (
-                    <PostMedia
-                        filePath={post.media_url}
-                        mediaType={post.media_type}
-                    />
-                    )}
-
-                    </div>
-                    
+                  <PostCard
+                    key={post.id}
+                    post={post}
+                    meId={meId}
+                    initiallyLiked={likedIds.has(post.id)}
+                    onDeleted={(id) =>
+                      setPosts((list) => list.filter((p) => p.id !== id))
+                    }
+                  />
                 ))
                 )}
 
@@ -359,31 +451,28 @@ function Home() {
         <aside className="right-sidebar">
           <h3>Featured Suppliers</h3>
 
-          <div className="supplier-card">
-            <div className="supplier-icon">📸</div>
-            <div>
-              <h4>Wedding Photography</h4>
-              <p>Capture your special moments.</p>
-            </div>
-          </div>
+          {featured.length === 0 ? (
+            <p style={{ fontSize: 13, color: "#999", marginBottom: 18 }}>
+              No suppliers yet.
+            </p>
+          ) : (
+            featured.map((l) => (
+              <Link
+                to={`/suppliers/${l.id}`}
+                className="supplier-card"
+                key={l.id}
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <div className="supplier-icon">{categoryEmoji(l.category)}</div>
+                <div>
+                  <h4>{l.title}</h4>
+                  <p>{l.location || l.category}</p>
+                </div>
+              </Link>
+            ))
+          )}
 
-          <div className="supplier-card">
-            <div className="supplier-icon">💐</div>
-            <div>
-              <h4>Wedding Styling</h4>
-              <p>Make your dream wedding happen.</p>
-            </div>
-          </div>
-
-          <div className="supplier-card">
-            <div className="supplier-icon">🎂</div>
-            <div>
-              <h4>Wedding Catering</h4>
-              <p>Find services for your celebration.</p>
-            </div>
-          </div>
-
-          <button className="explore-button">
+          <button className="explore-button" onClick={() => navigate("/suppliers")}>
             Explore Suppliers
           </button>
         </aside>
@@ -446,44 +535,6 @@ function Home() {
   );
   
 }
-
-
-        function PostMedia({ filePath, mediaType }) {
-            const [mediaUrl, setMediaUrl] = useState("");
-
-            useEffect(() => {
-                async function loadMedia() {
-                const { data, error } = await supabase.storage
-                    .from("post-media")
-                    .createSignedUrl(filePath, 3600);
-
-                if (error) {
-                    console.error("Media loading error:", error.message);
-                    return;
-                }
-
-                setMediaUrl(data.signedUrl);
-                }
-
-                loadMedia();
-            }, [filePath]);
-
-            if (!mediaUrl) return <p>Loading media...</p>;
-
-            return (
-                <div className="post-image">
-                {mediaType === "video" ? (
-                    <video controls width="100%">
-                    <source src={mediaUrl} type="video/mp4" />
-                    Your browser does not support video playback.
-                    </video>
-                ) : (
-                    <img src={mediaUrl} alt="Wedding post" />
-                )}
-                </div>
-            );
-            }
-
 
 
 export default Home;
