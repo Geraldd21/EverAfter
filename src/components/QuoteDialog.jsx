@@ -1,3 +1,4 @@
+import { PartyPopper } from "lucide-react";
 import "../pages/Safety.css";
 import "../pages/Quotes.css";
 import { useState } from "react";
@@ -79,7 +80,9 @@ function QuoteDialog({ listing, onClose }) {
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         {done ? (
           <>
-            <h3>Request sent 🎉</h3>
+            <h3>
+              Request sent <PartyPopper size={22} style={{ verticalAlign: "-3px" }} />
+            </h3>
             <p className="modal-sub">
               {listing.title} will see your request in their Messages and Quote
               Requests. You can follow up in the chat.

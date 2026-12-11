@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import "./Home.css";
 import "./Social.css";
 import "./Quotes.css";
@@ -15,7 +16,7 @@ const FIELDS = "id, display_name, avatar_url";
 const STATUS_LABEL = {
   new: "New",
   replied: "Replied",
-  booked: "Booked 🎉",
+  booked: "Booked",
   declined: "Declined",
 };
 
@@ -208,7 +209,7 @@ function Inquiries() {
                   <p className="inq-message">{i.message}</p>
 
                   <div className="inq-actions">
-                    {other?.id && <MessageButton userId={other.id} label="💬 Open chat" />}
+                    {other?.id && <MessageButton userId={other.id} label={<><MessageCircle size={16} /> Open chat</>} />}
 
                     {tab === "received" && (
                       <select

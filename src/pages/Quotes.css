@@ -98,3 +98,6 @@
 .inq-empty { background: white; border-radius: 12px; padding: 36px; text-align: center; color: #888; font-size: 14px; }
 
 .head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Icons (lucide-react) */
+.save-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }

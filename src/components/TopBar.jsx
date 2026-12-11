@@ -3,10 +3,14 @@ import "../pages/Social.css";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import { useUnreadMessages } from "../lib/useUnreadMessages";
+import { Heart,Sun, Moon, } from "lucide-react";
+import NotificationBell from "./NotificationBell";
+import { useTheme } from "../context/ThemeContext";
 
 const linkStyle = { color: "#c75d7d", textDecoration: "none", fontSize: 14 };
 
 function TopBar() {
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const unreadCount = useUnreadMessages();
 
@@ -23,7 +27,7 @@ function TopBar() {
     <header className="navbar">
       <h2 className="logo">
         <Link to="/home" style={{ color: "inherit", textDecoration: "none" }}>
-          EverAfter<span>.</span>
+          E<Heart size={17} fill="currentColor" style={{ color: "#df809a" }} />erAfter<span>.</span>
         </Link>
       </h2>
 
@@ -38,6 +42,14 @@ function TopBar() {
         </Link>
         <Link to="/profile" style={linkStyle}>My Profile</Link>
         <Link to="/settings" style={linkStyle}>Settings</Link>
+        <button
+            onClick={toggleTheme}
+            className="theme-toggle"
+            title="Switch Theme"
+          >
+            {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+        <NotificationBell />
         <button onClick={handleLogout}>Logout</button>
       </div>
     </header>

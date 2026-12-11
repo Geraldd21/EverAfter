@@ -62,13 +62,12 @@
 
 .login-heart {
   font-size: 65px;
-  margin-bottom: 15px;
+  margin-bottom: 100px;
 }
 
 .login-welcome h1 {
   color: #c65378;
   font-size: 32px;
-  margin-bottom: 12px;
 }
 
 .login-welcome p {
@@ -187,4 +186,54 @@
   .login-form-section {
     padding: 35px 25px;
   }
+}
+
+
+/* =================================
+   LOGIN & RESET PASSWORD - DARK MODE
+================================= */
+
+:root[data-theme="dark"] .login-page {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .login-navbar {
+  background: var(--nav-bg);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .login-logo {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .login-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+:root[data-theme="dark"] .login-welcome {
+  background: #382936;
+}
+
+:root[data-theme="dark"] .login-welcome h1,
+:root[data-theme="dark"] .login-form-section h2 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .login-welcome p,
+:root[data-theme="dark"] .login-subtitle,
+:root[data-theme="dark"] .login-form label,
+:root[data-theme="dark"] .login-register {
+  color: var(--secondary-text);
+}
+
+:root[data-theme="dark"] .login-form input {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .login-form input::placeholder {
+  color: var(--secondary-text);
 }

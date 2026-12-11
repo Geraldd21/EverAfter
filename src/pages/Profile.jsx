@@ -1,3 +1,4 @@
+import { Ban, Flag } from "lucide-react";
 import "./Home.css";
 import "./Profile.css";
 import "./Social.css";
@@ -417,10 +418,10 @@ function Profile() {
                               targetType="profile"
                               targetId={profile.id}
                               reportedUserId={profile.id}
-                              label="⚑ Report user"
+                              label={<><Flag size={14} /> Report user</>}
                             />
                             <button className="report-link" onClick={handleBlock}>
-                              ⛔ Block
+                              <Ban size={14} /> Block
                             </button>
                           </div>
                         </>

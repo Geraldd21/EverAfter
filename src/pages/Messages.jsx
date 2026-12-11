@@ -1,3 +1,4 @@
+import { ArrowLeft, Ban, Hand } from "lucide-react";
 import "./Home.css";
 import "./Social.css";
 import "./Messages.css";
@@ -349,7 +350,7 @@ function Messages() {
                       <p className={`conv-preview ${count ? "unread" : ""}`}>
                         {c.last_message_preview
                           ? `${c.last_sender_id === me.id ? "You: " : ""}${c.last_message_preview}`
-                          : "Say hello 👋"}
+                          : <>Say hello <Hand size={14} style={{ verticalAlign: "-2px" }} /></>}
                       </p>
                     </div>
 
@@ -373,7 +374,7 @@ function Messages() {
             ) : (
               <>
                 <div className="thread-header">
-                  <Link to="/messages" className="thread-back">←</Link>
+                  <Link to="/messages" className="thread-back"><ArrowLeft size={20} /></Link>
                   <Link to={`/profile/${other.id}`}>
                     <Avatar name={other.display_name} url={other.avatar_url} size={40} />
                     <div>
@@ -389,11 +390,10 @@ function Messages() {
                       targetType="profile"
                       targetId={other.id}
                       reportedUserId={other.id}
-                      label="⚑ Report"
                     />
                     {!iBlocked && (
                       <button className="report-link" onClick={handleBlockOther}>
-                        ⛔ Block
+                        <Ban size={14} /> Block
                       </button>
                     )}
                   </div>

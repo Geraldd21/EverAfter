@@ -203,3 +203,103 @@
   .thread-back { display: inline; }
   .bubble { max-width: 85%; }
 }
+
+
+/* =================================
+   MESSAGES - DARK MODE
+================================= */
+
+:root[data-theme="dark"] .messages-layout {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+}
+
+:root[data-theme="dark"] .conv-list {
+  background: var(--card-bg);
+  border-right-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .conv-list h3,
+:root[data-theme="dark"] .conv-top h4 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .conv-item {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .conv-item:hover {
+  background: #49313f;
+}
+
+:root[data-theme="dark"] .conv-item.active {
+  background: #49313f;
+  border-left-color: #df809a;
+}
+
+:root[data-theme="dark"] .conv-preview,
+:root[data-theme="dark"] .conv-time,
+:root[data-theme="dark"] .conv-empty {
+  color: var(--secondary-text);
+}
+
+:root[data-theme="dark"] .conv-preview.unread {
+  color: #f5eaf0;
+}
+
+/* Chat window */
+:root[data-theme="dark"] .thread {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .thread-header {
+  background: var(--card-bg);
+  border-bottom-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .thread-header h4 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .thread-body {
+  background: #251f29;
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .bubble.theirs {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .bubble.mine {
+  background: #c96784;
+  color: white;
+}
+
+/* Message input */
+:root[data-theme="dark"] .thread-form {
+  background: var(--card-bg);
+  border-top-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .thread-form textarea {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .thread-form textarea::placeholder {
+  color: #b9aab9;
+}
+
+:root[data-theme="dark"] .thread-placeholder {
+  background: var(--bg-color);
+  color: var(--secondary-text);
+}
+
+:root[data-theme="dark"] .thread-blocked {
+  background: var(--card-bg);
+  color: var(--text-color);
+}

@@ -174,3 +174,71 @@
   flex: none;
 }
 .register-form .terms-check span { flex: 1; }
+
+/* Icons (lucide-react) */
+.report-link { display: inline-flex; align-items: center; gap: 5px; }
+
+
+/* =================================
+   SETTINGS - DARK MODE
+================================= */
+
+:root[data-theme="dark"] .settings-main {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .settings-main h2 {
+  color: var(--text-color);
+}
+
+/* Settings cards */
+:root[data-theme="dark"] .settings-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .settings-card h3 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .settings-card.danger h3 {
+  color: #ff8585;
+}
+
+/* Description */
+:root[data-theme="dark"] .settings-sub {
+  color: var(--secondary-text);
+}
+
+/* Blocked users */
+:root[data-theme="dark"] .blocked-row {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .blocked-row span {
+  color: var(--text-color);
+}
+
+/* Legal links */
+:root[data-theme="dark"] .legal-links a {
+  color: #f3a4bd;
+}
+
+/* Delete account input */
+:root[data-theme="dark"] .danger-input {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .danger-input::placeholder {
+  color: #b9aab9;
+}
+
+/* Feedback message */
+:root[data-theme="dark"] .settings-msg {
+  color: #f3a4bd;
+}

@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -56,7 +57,7 @@ function Login() {
 
       <nav className="login-navbar">
         <div className="login-logo">
-          EverAfter<span>.</span>
+          E<Heart size={19} fill="currentColor" style={{ color: "#df809a" }} />erAfter<span>.</span>
         </div>
       </nav>
 
@@ -64,8 +65,9 @@ function Login() {
         <div className="login-card">
 
           <section className="login-welcome">
-            <div className="login-heart">💗</div>
-            <h1>Welcome to EverAfter</h1>
+            <div className="login-heart">
+              <h1>Welcome to E<Heart size={23} fill="currentColor" style={{ color: "#df809a" }} />erAfter</h1>
+            </div>
             <p>
               Every love story deserves to be shared.
               Connect with couples and wedding suppliers

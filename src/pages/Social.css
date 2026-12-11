@@ -119,3 +119,36 @@
 .msg-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .profile-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* Icons (lucide-react) */
+.msg-btn, .engage-btn, .post-delete { display: inline-flex; align-items: center; gap: 6px; }
+
+
+
+/* SOCIAL COMPONENTS - DARK MODE */
+
+:root[data-theme="dark"] .chip,
+:root[data-theme="dark"] .person-row,
+:root[data-theme="dark"] .contacts-empty,
+:root[data-theme="dark"] .contacts-search {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .person-text h4,
+:root[data-theme="dark"] .profile-stats strong {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .person-bio,
+:root[data-theme="dark"] .contacts-sub,
+:root[data-theme="dark"] .profile-stats {
+  color: var(--secondary-text);
+}
+
+:root[data-theme="dark"] .chip.active {
+  background: #49313f;
+  color: #f3a4bd;
+  border-color: #d77d9b;
+}

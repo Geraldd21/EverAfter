@@ -1,3 +1,4 @@
+import { ArrowLeft, ClipboardList, ExternalLink, Flag, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import "./Home.css";
 import "./Suppliers.css";
 import "./Quotes.css";
@@ -12,7 +13,9 @@ import QuoteDialog from "../components/QuoteDialog";
 import SaveButton from "../components/SaveButton";
 import { useSavedListings } from "../lib/useSavedListings";
 import { useMyProfile } from "../lib/useMyProfile";
-import { LISTING_BUCKET, categoryEmoji, listingPhotoUrl } from "../lib/listings";
+import { LISTING_BUCKET, listingPhotoUrl } from "../lib/listings";
+import CategoryIcon from "../components/CategoryIcon";
+import { splitFacebookLine } from "../lib/facebook";
 
 function ListingDetail() {
   const { id } = useParams();
@@ -74,6 +77,7 @@ function ListingDetail() {
   }
 
   const photo = listing ? listingPhotoUrl(listing.cover_path) : null;
+  const { text: descriptionText, url: fbUrl } = splitFacebookLine(listing?.description);
 
   return (
     <div className="home-container">
@@ -81,8 +85,11 @@ function ListingDetail() {
 
       <main className="suppliers-main" style={{ maxWidth: 780 }}>
         <p style={{ marginBottom: 16 }}>
-          <Link to="/suppliers" style={{ color: "#c75d7d", textDecoration: "none" }}>
-            ← All suppliers
+          <Link
+            to="/suppliers"
+            style={{ color: "#c75d7d", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}
+          >
+            <ArrowLeft size={16} /> All suppliers
           </Link>
         </p>
 
@@ -96,32 +103,41 @@ function ListingDetail() {
               <img className="detail-cover" src={photo} alt={listing.title} />
             ) : (
               <div className="detail-cover-placeholder">
-                {categoryEmoji(listing.category)}
+                <CategoryIcon name={listing.category} size={70} />
               </div>
             )}
 
             <div className="detail-body">
               <span className="listing-badge">
-                {categoryEmoji(listing.category)} {listing.category}
+                <CategoryIcon name={listing.category} size={14} /> {listing.category}
               </span>
 
               <h2>{listing.title}</h2>
 
-              {listing.location && <p className="listing-meta">📍 {listing.location}</p>}
-              {listing.price_note && <p className="listing-price">{listing.price_note}</p>}
+              {listing.location && <p className="listing-meta"><MapPin size={14} /> {listing.location}</p>}
+              {listing.price_note && <p className="listing-price"> ₱ {listing.price_note}</p>}
 
-              {listing.description && (
-                <p className="detail-description">{listing.description}</p>
+              {descriptionText && (
+                <p className="detail-description">{descriptionText}</p>
               )}
 
-              {(listing.contact_email || listing.contact_phone) && (
+              {(listing.contact_email || listing.contact_phone || fbUrl) && (
                 <div className="detail-contact">
                   <strong>Contact</strong>
-                  {listing.contact_email && (
-                    <a href={`mailto:${listing.contact_email}`}>✉️ {listing.contact_email}</a>
-                  )}
+                  <a
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(listing.contact_email)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Mail size={14} /> {listing.contact_email}
+                  </a>
                   {listing.contact_phone && (
-                    <a href={`tel:${listing.contact_phone}`}>📞 {listing.contact_phone}</a>
+                    <a href={`tel:${listing.contact_phone}`}><Phone size={14} /> {listing.contact_phone}</a>
+                  )}
+                  {fbUrl && (
+                    <a href={fbUrl} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink size={14} /> Facebook Page
+                    </a>
                   )}
                 </div>
               )}
@@ -142,7 +158,7 @@ function ListingDetail() {
               {me && !isOwner && (
                 <div className="detail-actions">
                   <button className="btn-pink" onClick={() => setQuoteOpen(true)}>
-                    📋 Request a quote
+                    <ClipboardList size={16} /> Request a quote
                   </button>
                   <SaveButton
                     labeled
@@ -155,13 +171,13 @@ function ListingDetail() {
                   <MessageButton
                     userId={listing.supplier_id}
                     className="btn-pink"
-                    label="💬 Message supplier"
+                    label={<><MessageCircle size={16} /> Message supplier</>}
                   />
                   <ReportButton
                     targetType="listing"
                     targetId={listing.id}
                     reportedUserId={listing.supplier_id}
-                    label="⚑ Report listing"
+                    label={<><Flag size={14} /> Report listing</>}
                   />
                 </div>
               )}

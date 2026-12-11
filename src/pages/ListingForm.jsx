@@ -12,6 +12,11 @@ import {
   PHOTO_EXT_BY_TYPE,
   listingPhotoUrl,
 } from "../lib/listings";
+import {
+  joinFacebookLine,
+  normalizeFacebookUrl,
+  splitFacebookLine,
+} from "../lib/facebook";
 
 const EMPTY = {
   title: "",
@@ -21,6 +26,7 @@ const EMPTY = {
   price_note: "",
   contact_email: "",
   contact_phone: "",
+  facebook_url: "",
 };
 
 // Used for both /suppliers/new and /suppliers/:id/edit
@@ -60,14 +66,16 @@ function ListingForm() {
         setNotAllowed(true);
       } else {
         setExisting(data);
+        const { text, url } = splitFacebookLine(data.description);
         setForm({
           title: data.title || "",
           category: data.category,
-          description: data.description || "",
+          description: text,
           location: data.location || "",
           price_note: data.price_note || "",
           contact_email: data.contact_email || "",
           contact_phone: data.contact_phone || "",
+          facebook_url: url || "",
         });
       }
       setLoadingListing(false);
@@ -121,6 +129,18 @@ function ListingForm() {
       return;
     }
 
+    const fb = normalizeFacebookUrl(form.facebook_url);
+    if (fb.error) {
+      setMessage(fb.error);
+      return;
+    }
+
+    const description = joinFacebookLine(form.description, fb.url);
+    if (description.length > 1000) {
+      setMessage("Description and Facebook link together can't exceed 1000 characters.");
+      return;
+    }
+
     setSaving(true);
     setMessage("");
 
@@ -143,7 +163,7 @@ function ListingForm() {
     const row = {
       title,
       category: form.category,
-      description: form.description.trim() || null,
+      description: description || null,
       location: form.location.trim() || null,
       price_note: form.price_note.trim() || null,
       contact_email: form.contact_email.trim() || null,
@@ -221,7 +241,7 @@ function ListingForm() {
             <select value={form.category} onChange={setField("category")}>
               {LISTING_CATEGORIES.map((c) => (
                 <option key={c.name} value={c.name}>
-                  {c.emoji} {c.name}
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -282,6 +302,18 @@ function ListingForm() {
             />
           </label>
         </div>
+
+        <label>
+          Facebook Page (optional)
+          <input
+            type="text"
+            value={form.facebook_url}
+            maxLength={150}
+            onChange={setField("facebook_url")}
+            placeholder="e.g. facebook.com/GoldenHourPhotography"
+          />
+          <span className="hint">Must be a public Facebook Page, not a personal profile.</span>
+        </label>
 
         <label>
           Cover photo (JPG, PNG, or WebP, up to 5MB)

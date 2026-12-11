@@ -1,7 +1,8 @@
+import { Heart } from "lucide-react";
 
 import { useState } from "react";
 import { supabase } from "../supabaseClient";
-
+import "./Login.css";
 function ResetPassword() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -33,7 +34,7 @@ function ResetPassword() {
   }
 
   return (
-    <div className="">
+    <div className="login-page">
       <nav className="login-navbar">
         <div className="login-logo">
           EverAfter<span>.</span>
@@ -44,7 +45,9 @@ function ResetPassword() {
         <div className="login-card">
 
           <section className="login-welcome">
-            <div className="login-heart">💗</div>
+            <div className="login-heart" style={{ color: "#df809a" }}>
+              <Heart size={56} fill="currentColor" />
+            </div>
             <h1>New Beginnings</h1>
             <p>
               A fresh start to continue your beautiful

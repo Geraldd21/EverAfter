@@ -1,9 +1,11 @@
+import { MapPin } from "lucide-react";
 import "../pages/Suppliers.css";
 import "../pages/Quotes.css";
 import { Link } from "react-router-dom";
 import Avatar from "./Avatar";
 import SaveButton from "./SaveButton";
-import { categoryEmoji, listingPhotoUrl } from "../lib/listings";
+import { listingPhotoUrl } from "../lib/listings";
+import CategoryIcon from "./CategoryIcon";
 
 // One supplier listing in the browse / shortlist grids
 function ListingCard({ listing: l, saved, onToggleSaved }) {
@@ -15,16 +17,16 @@ function ListingCard({ listing: l, saved, onToggleSaved }) {
         {photo ? (
           <img className="listing-cover" src={photo} alt={l.title} />
         ) : (
-          <div className="listing-cover">{categoryEmoji(l.category)}</div>
+          <div className="listing-cover"><CategoryIcon name={l.category} size={48} /></div>
         )}
 
         <div className="listing-body">
           <span className="listing-badge">
-            {categoryEmoji(l.category)} {l.category}
+            <CategoryIcon name={l.category} size={14} /> {l.category}
           </span>
           <h4>{l.title}</h4>
-          {l.location && <p className="listing-meta">📍 {l.location}</p>}
-          {l.price_note && <p className="listing-price">{l.price_note}</p>}
+          {l.location && <p className="listing-meta"><MapPin size={14} /> {l.location}</p>}
+          {l.price_note && <p className="listing-price"> ₱ {l.price_note}</p>}
 
           <div className="listing-owner">
             <Avatar

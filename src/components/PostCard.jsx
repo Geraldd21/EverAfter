@@ -1,3 +1,4 @@
+import { Heart, MessageCircle, Trash2 } from "lucide-react";
 import "../pages/Posts.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -102,7 +103,7 @@ function PostCard({ post, meId, initiallyLiked, onDeleted }) {
 
         {isOwner && (
           <button className="post-delete" onClick={handleDelete} disabled={deleting}>
-            {deleting ? "Deleting..." : "🗑 Delete"}
+            {deleting ? "Deleting..." : <><Trash2 size={14} /> Delete</>}
           </button>
         )}
 
@@ -127,14 +128,14 @@ function PostCard({ post, meId, initiallyLiked, onDeleted }) {
           onClick={toggleLike}
           disabled={likeBusy}
         >
-          {liked ? "♥" : "♡"} {likeCount > 0 ? likeCount : ""} {likeCount === 1 ? "Like" : "Likes"}
+          <Heart size={16} fill={liked ? "currentColor" : "none"} /> {likeCount > 0 ? likeCount : ""} {likeCount === 1 ? "Like" : "Likes"}
         </button>
 
         <button
           className={`engage-btn ${showComments ? "open" : ""}`}
           onClick={() => setShowComments((v) => !v)}
         >
-          💬 {commentCount > 0 ? commentCount : ""} {commentCount === 1 ? "Comment" : "Comments"}
+          <MessageCircle size={16} /> {commentCount > 0 ? commentCount : ""} {commentCount === 1 ? "Comment" : "Comments"}
         </button>
       </div>
 

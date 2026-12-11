@@ -7,7 +7,21 @@ import Avatar from "../components/Avatar";
 import PostCard from "../components/PostCard";
 import { POST_SELECT, fetchLikedPostIds } from "../lib/posts";
 import { useUnreadMessages } from "../lib/useUnreadMessages";
-import { categoryEmoji } from "../lib/listings";
+import CategoryIcon from "../components/CategoryIcon";
+import NotificationBell from "../components/NotificationBell";
+import {
+  Building2,
+  Camera,
+  Clapperboard,
+  Heart,
+  House,
+  Image as ImageIcon,
+  MessageCircle,
+  User,
+  Users,
+  Video,
+  X,
+} from "lucide-react";
 
 const BUCKET = "post-media";
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
@@ -275,7 +289,7 @@ function Home() {
 
       {/* Top Navigation */}
       <header className="navbar">
-        <h2 className="logo">EverAfter<span>.</span></h2>
+        <h2 className="logo">E<Heart size={17} fill="currentColor" style={{ color: "#df809a" }} />erAfter<span>.</span></h2>
 
         <input
           type="text"
@@ -284,8 +298,19 @@ function Home() {
         />
 
         <div className="nav-profile">
-          <span>🔔</span>
-          <span>💬</span>
+          <NotificationBell />
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => navigate("/messages")}
+            title="Messages"
+            aria-label={`Messages${unreadCount ? `, ${unreadCount} unread` : ""}`}
+          >
+            <MessageCircle size={20} />
+            {unreadCount > 0 && (
+              <span className="icon-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>
+            )}
+          </button>
           <span><button onClick={handleLogout}>Logout</button>
       </span>
           <div
@@ -305,28 +330,29 @@ function Home() {
         <aside className="sidebar">
           <h3>Menu</h3>
 
-          <div className="menu-item active" onClick={() => navigate("/home")}>🏠 News Feed</div>
-          <div className="menu-item" onClick={() => navigate("/suppliers")}>🏢 Suppliers</div>
-          <div className="menu-item">🎬 Videos</div>
-          <div className="menu-item" onClick={() => navigate("/contacts")}>💐 Contacts</div>
+          <div className="menu-item active" onClick={() => navigate("/home")}><House size={18} /> News Feed</div>
+          <div className="menu-item" onClick={() => navigate("/suppliers")}><Building2 size={18} /> Suppliers</div>
+          <div className="menu-item" onClick={() => navigate("/videos")}><Clapperboard size={18} /> Videos</div>
+          <div className="menu-item" onClick={() => navigate("/contacts")}><Users size={18} /> Contacts</div>
           <div className="menu-item" onClick={() => navigate("/messages")}>
-            💬 Messages
+            <MessageCircle size={18} /> Messages
             {unreadCount > 0 && <span className="unread-badge">{unreadCount}</span>}
           </div>
-          <div className="menu-item" onClick={() => navigate("/profile")}>👤 My Profile</div>
+          <div className="menu-item" onClick={() => navigate("/profile")}><User size={18} /> My Profile</div>
 
           <hr />
 
           <h3>Explore</h3>
-          <div className="menu-item">📸 Wedding Inspiration</div>
-          <div className="menu-item">💍 Wedding Ideas</div>
+          <div className="menu-item" onClick={() => navigate("/inspiration")}><Camera size={18} /> Wedding Inspiration</div>
         </aside>
 
         {/* News Feed */}
         <section className="feed">
 
           <div className="welcome">
-            <h2>Welcome to EverAfter ❤️</h2>
+            <h2>
+              Welcome to E<Heart size={16} fill="currentColor" style={{ color: "#df809a" }} />erAfter{" "}
+            </h2>
             <p>Every love story deserves to be shared.</p>
           </div>
 
@@ -364,7 +390,7 @@ function Home() {
 
             <div className="post-actions">
               <label className="media-button">
-                        📷 Photo
+                        <ImageIcon size={18} /> Photo
                         <input
                             type="file"
                             accept="image/jpeg,image/png,image/webp"
@@ -384,7 +410,7 @@ function Home() {
                         </label>
 
                <label className="media-button">
-                        🎥 Video
+                        <Video size={18} /> Video
                         <input
                             type="file"
                             accept="video/mp4"
@@ -463,7 +489,7 @@ function Home() {
                 key={l.id}
                 style={{ textDecoration: "none", color: "inherit" }}
               >
-                <div className="supplier-icon">{categoryEmoji(l.category)}</div>
+                <div className="supplier-icon"><CategoryIcon name={l.category} size={22} /></div>
                 <div>
                   <h4>{l.title}</h4>
                   <p>{l.location || l.category}</p>
@@ -492,7 +518,7 @@ function Home() {
                         setMediaCaption("");
                     }}
                     >
-                    ✕
+                    <X size={16} />
                     </button>
                 </div>
 

@@ -1,3 +1,4 @@
+import { Flag } from "lucide-react";
 import "../pages/Safety.css";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -10,7 +11,7 @@ function ReportButton({
   targetType,
   targetId,
   reportedUserId,
-  label = "⚑ Report",
+  label = <><Flag size={14} /> Report</>,
   className = "report-link",
 }) {
   const [open, setOpen] = useState(false);

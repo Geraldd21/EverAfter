@@ -1,3 +1,4 @@
+import { ArrowLeft, Heart } from "lucide-react";
 import "./Home.css";
 import "./Suppliers.css";
 import "./Quotes.css";
@@ -57,10 +58,13 @@ function Shortlist() {
       <main className="suppliers-main">
         <div className="suppliers-head">
           <div>
-            <h2>My Shortlist ♥</h2>
+            <h2>
+              My Shortlist{" "}
+              <Heart size={20} fill="currentColor" style={{ color: "#df809a", verticalAlign: "-3px" }} />
+            </h2>
             <p>Suppliers you've saved. Only you can see this.</p>
           </div>
-          <Link to="/suppliers" className="btn-grey">← All suppliers</Link>
+          <Link to="/suppliers" className="btn-grey"><ArrowLeft size={16} /> All suppliers</Link>
         </div>
 
         {loading ? (
@@ -69,7 +73,7 @@ function Shortlist() {
           <div className="suppliers-empty">Could not load your shortlist: {error}</div>
         ) : listings.length === 0 ? (
           <div className="suppliers-empty">
-            Nothing saved yet. Tap the ♡ on a supplier to keep it here.{" "}
+            Nothing saved yet. Tap the <Heart size={14} style={{ verticalAlign: "-2px" }} /> on a supplier to keep it here.{" "}
             <Link to="/suppliers" style={{ color: "#c75d7d" }}>Browse suppliers</Link>
           </div>
         ) : (

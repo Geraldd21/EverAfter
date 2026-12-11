@@ -13,11 +13,14 @@ import Messages from "./pages/Messages";
 import Settings from "./pages/Settings";
 import Inquiries from "./pages/Inquiries";
 import Shortlist from "./pages/Shortlist";
+import Videos from "./pages/Videos";
+import Inspiration from "./pages/Inspiration";
 import Legal from "./pages/Legal";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import { ThemeProvider } from "./context/ThemeContext";
 function App() {
   return (
+    <ThemeProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
@@ -36,11 +39,14 @@ function App() {
         <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
         <Route path="/inquiries" element={<ProtectedRoute><Inquiries /></ProtectedRoute>} />
         <Route path="/shortlist" element={<ProtectedRoute><Shortlist /></ProtectedRoute>} />
+        <Route path="/videos" element={<ProtectedRoute><Videos /></ProtectedRoute>} />
+        <Route path="/inspiration" element={<ProtectedRoute><Inspiration /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
         <Route path="/terms" element={<Legal type="terms" />} />
         <Route path="/privacy" element={<Legal type="privacy" />} />
         </Routes>
         </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

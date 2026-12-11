@@ -189,3 +189,63 @@
     padding: 35px 25px;
   }
 }
+
+
+/* =================================
+   REGISTER - DARK MODE
+================================= */
+
+:root[data-theme="dark"] .register-page {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .register-navbar {
+  background: var(--nav-bg);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .register-logo {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .register-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+:root[data-theme="dark"] .register-welcome {
+  background: #382936;
+}
+
+:root[data-theme="dark"] .register-form-section h2 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .register-subtitle,
+:root[data-theme="dark"] .register-login {
+  color: var(--secondary-text);
+}
+
+:root[data-theme="dark"] .register-form label {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .register-form input,
+:root[data-theme="dark"] .register-form select {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .register-form input::placeholder {
+  color: #b9aab9;
+}
+
+:root[data-theme="dark"] .terms-check {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .terms-check span {
+  color: var(--text-color);
+}

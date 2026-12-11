@@ -396,3 +396,98 @@ button {
     font-size: 19px;
   }
 }
+
+/* Icons (lucide-react) */
+.menu-item { display: flex; align-items: center; gap: 10px; }
+.menu-item .unread-badge { margin-left: auto; }
+.media-button { display: inline-flex; align-items: center; gap: 6px; }
+.nav-profile span { display: inline-flex; align-items: center; }
+
+.supplier-icon { color: #c75d7d; }
+
+
+
+/* ===================================
+   HOME PAGE - DARK MODE
+=================================== */
+
+:root[data-theme="dark"] .main-layout {
+  color: var(--text-color);
+}
+
+/* Sidebars */
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .right-sidebar {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+/* Welcome section */
+:root[data-theme="dark"] .welcome {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+:root[data-theme="dark"] .welcome h2 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .welcome p {
+  color: var(--secondary-text);
+}
+
+/* Create post and feed cards */
+:root[data-theme="dark"] .create-post,
+:root[data-theme="dark"] .post-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+/* Post text */
+:root[data-theme="dark"] .post-header h4,
+:root[data-theme="dark"] .post-caption,
+:root[data-theme="dark"] .supplier-card h4 {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .post-header p,
+:root[data-theme="dark"] .post-stats,
+:root[data-theme="dark"] .supplier-card p {
+  color: var(--secondary-text);
+}
+
+/* Sidebar menu */
+:root[data-theme="dark"] .menu-item {
+  color: var(--text-color);
+}
+
+:root[data-theme="dark"] .menu-item:hover,
+:root[data-theme="dark"] .menu-item.active {
+  background: #49313f;
+  color: #f3a4bd;
+}
+
+/* Search and composer */
+:root[data-theme="dark"] .search-bar,
+:root[data-theme="dark"] .create-post-top input {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* Dividers */
+:root[data-theme="dark"] .sidebar hr,
+:root[data-theme="dark"] .create-post hr,
+:root[data-theme="dark"] .post-card hr {
+  border-top-color: var(--border-color);
+}
+
+/* Supplier icons and buttons */
+:root[data-theme="dark"] .supplier-icon,
+:root[data-theme="dark"] .explore-button {
+  background: #49313f;
+  color: #f3a4bd;
+}

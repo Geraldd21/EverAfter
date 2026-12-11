@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import "./Home.css";
 import "./Suppliers.css";
 import "./Quotes.css";
@@ -8,7 +9,8 @@ import TopBar from "../components/TopBar";
 import ListingCard from "../components/ListingCard";
 import { useSavedListings } from "../lib/useSavedListings";
 import { useMyProfile } from "../lib/useMyProfile";
-import { LISTING_CATEGORIES, categoryEmoji } from "../lib/listings";
+import { LISTING_CATEGORIES } from "../lib/listings";
+import CategoryIcon from "../components/CategoryIcon";
 
 function Suppliers() {
   const { profile } = useMyProfile();
@@ -84,7 +86,7 @@ function Suppliers() {
           </div>
 
           <div className="head-actions">
-            <Link to="/shortlist" className="btn-grey">♥ My shortlist</Link>
+            <Link to="/shortlist" className="btn-grey"><Heart size={16} /> My shortlist</Link>
             {isSupplier && (
               <Link to="/suppliers/new" className="btn-pink">
                 + Create listing
@@ -109,7 +111,11 @@ function Suppliers() {
                 className={`chip ${category === name ? "active" : ""}`}
                 onClick={() => setCategory(name)}
               >
-                {name === "All" ? "All" : `${categoryEmoji(name)} ${name}`}
+                {name === "All" ? "All" : (
+                  <>
+                    <CategoryIcon name={name} size={14} /> {name}
+                  </>
+                )}
               </button>
             ))}
           </div>

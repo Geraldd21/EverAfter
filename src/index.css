@@ -4,6 +4,14 @@
   --bg: #f8f8fa;
   --border: #eeeeee;
   --accent: #df809a;
+  
+  /* Theme colors */
+  --bg-color: #f8f8fa;
+  --text-color: #262626;
+  --card-bg: #ffffff;
+  --border-color: #eeeeee;
+  --nav-bg: #ffffff;
+  --secondary-text: #777777;
 
   --sans: Arial, system-ui, 'Segoe UI', Roboto, sans-serif;
 
@@ -20,6 +28,9 @@
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 #root {
@@ -80,3 +91,124 @@ textarea::placeholder {
 .post-caption {
   text-align: left;
 }
+
+/* DARK MODE VARIABLES */
+:root[data-theme="dark"] {
+  --text: #f5eaf0;
+  --text-h: #f5eaf0;
+  --bg: #211b24;
+  --border: #514653;
+
+  --bg-color: #211b24;
+  --text-color: #f5eaf0;
+  --card-bg: #302733;
+  --border-color: #514653;
+  --nav-bg: #281f2b;
+  --secondary-text: #c4b6c3;
+
+  color-scheme: dark;
+}
+
+
+/* CARDS */
+.card {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+/* NAVIGATION */
+nav {
+  background-color: var(--nav-bg);
+}
+
+/* DARK MODE NAVIGATION */
+:root[data-theme="dark"] nav {
+  background-color: var(--nav-bg);
+  border-color: var(--border-color);
+}
+
+/* TOPBAR DARK MODE - COLORS ONLY */
+:root[data-theme="dark"] .navbar {
+  background-color: var(--nav-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+:root[data-theme="dark"] .navbar a,
+:root[data-theme="dark"] .navbar button,
+:root[data-theme="dark"] .navbar .logo {
+  color: var(--text-color);
+}
+
+/* SECONDARY TEXT */
+.secondary-text {
+  color: var(--secondary-text);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+
+/* DARK MODE GLOBAL STYLES */
+
+[data-theme="dark"] .login-page {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .login-navbar {
+  background: var(--nav-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .login-logo {
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .login-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .login-welcome {
+  background: #382936;
+}
+
+[data-theme="dark"] .login-welcome h1,
+[data-theme="dark"] .login-form-section h2 {
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .login-welcome p,
+[data-theme="dark"] .login-subtitle,
+[data-theme="dark"] .login-register {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .login-form label {
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .login-form input {
+  background: #382e3c;
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .login-form input::placeholder {
+  color: #b9aab9;
+}
+

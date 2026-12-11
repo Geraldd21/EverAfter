@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import "../pages/Quotes.css";
 
 // Heart button. The parent owns the saved state (see useSavedListings).
@@ -14,7 +15,7 @@ function SaveButton({ saved, onToggle, floating = false, labeled = false }) {
       title={saved ? "Remove from shortlist" : "Save to shortlist"}
       aria-label={saved ? "Remove from shortlist" : "Save to shortlist"}
     >
-      {saved ? "♥" : "♡"}
+      <Heart size={labeled ? 16 : 18} fill={saved ? "currentColor" : "none"} />
       {labeled && (saved ? "Saved" : "Save")}
     </button>
   );
