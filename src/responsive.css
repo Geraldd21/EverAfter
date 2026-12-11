@@ -1,0 +1,357 @@
+/* =====================================================================
+   RESPONSIVE LAYER
+   Imported last (see main.jsx) so these rules refine every page.
+   Breakpoints:  1024 tablet-landscape · 800 tablet · 650 phone · 400 small phone
+   ===================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* ---------- Top bar (TopBar.jsx) ---------- */
+.nav-profile .nav-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  color: #555;
+}
+.nav-profile .nav-toggle:hover {
+  background: #fcecf1;
+  color: #c75d7d;
+}
+:root[data-theme="dark"] .nav-profile .nav-toggle {
+  color: var(--text-color);
+}
+:root[data-theme="dark"] .nav-profile .nav-toggle:hover {
+  background: #49313f;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .nav-profile {
+    gap: 10px;
+  }
+  .nav-links {
+    gap: 10px;
+  }
+}
+
+/* links collapse into a dropdown under the bar */
+@media (max-width: 900px) {
+  .navbar {
+    gap: 8px;
+  }
+
+  .nav-profile .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-profile .logout-desktop {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 6px 12px 14px;
+    background: var(--nav-bg, #fff);
+    border-bottom: 1px solid var(--border-color, #eee);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    padding: 13px 8px;
+    font-size: 16px !important;
+    border-bottom: 1px solid var(--border-color, #f1f1f1);
+  }
+
+  .nav-links .logout-mobile {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Notifications panel: never run off-screen ---------- */
+@media (max-width: 650px) {
+  .notif-wrap {
+    position: static;
+  }
+
+  .notif-panel {
+    position: fixed;
+    top: 66px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 90px);
+  }
+}
+
+/* ---------- Page containers ---------- */
+@media (max-width: 650px) {
+  .suppliers-main,
+  .contacts-main,
+  .profile-main,
+  .inq-main,
+  .settings-main,
+  .legal-main {
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+
+  .media-page {
+    padding: 14px 12px 48px;
+  }
+
+  .profile-card,
+  .settings-card,
+  .legal-card,
+  .listing-form,
+  .inq-card {
+    padding: 18px;
+  }
+
+  .detail-body {
+    padding: 18px;
+  }
+  .detail-body h2 {
+    font-size: 22px;
+  }
+  .detail-cover-placeholder {
+    height: 160px;
+  }
+
+  .suppliers-head h2,
+  .contacts-main h2,
+  .inq-main h2 {
+    font-size: 21px;
+  }
+
+  .legal-card h1 {
+    font-size: 23px;
+  }
+
+  /* Buttons that sit side by side stack/wrap nicely */
+  .suppliers-head > a,
+  .head-actions {
+    width: 100%;
+  }
+  .head-actions > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .detail-actions > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+.listing-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+}
+
+.inq-tabs {
+  flex-wrap: wrap;
+}
+
+.profile-top {
+  flex-wrap: wrap;
+}
+.profile-info {
+  min-width: 0;
+  flex: 1 1 220px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .profile-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .profile-avatar-edit {
+    flex-wrap: wrap;
+  }
+
+  .person-row {
+    padding: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .person-link {
+    flex-basis: 100%;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  }
+
+  .listing-cover {
+    height: 150px;
+  }
+
+  .danger-input {
+    max-width: none;
+    margin-right: 0;
+  }
+  .danger-btn {
+    width: 100%;
+  }
+
+  .modal-card {
+    padding: 20px;
+  }
+  .modal-actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- Messages: use the real visible height on phones ---------- */
+.messages-layout {
+  height: calc(100vh - 130px);
+  height: calc(100dvh - 130px);
+}
+
+@media (max-width: 760px) {
+  .messages-main {
+    margin: 0 auto;
+    padding: 0;
+  }
+  .messages-layout {
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+    min-height: 0;
+    border-radius: 0;
+  }
+  .thread-header,
+  .thread-form {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .thread-body {
+    padding: 14px 12px;
+  }
+  .conv-item {
+    padding: 12px 14px;
+  }
+  .thread-send {
+    padding: 11px 16px;
+  }
+}
+
+/* ---------- Login / Register ---------- */
+.login-page,
+.register-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 700px) {
+  .login-navbar,
+  .register-navbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+  .login-logo,
+  .register-logo {
+    font-size: 24px;
+  }
+  .login-main,
+  .register-main {
+    padding: 16px 12px 28px;
+    align-items: flex-start;
+  }
+  .login-card,
+  .register-card {
+    min-height: 0;
+    border-radius: 16px;
+  }
+  .login-heart {
+    margin-bottom: 14px;
+  }
+  .login-form-section,
+  .register-form-section {
+    padding: 28px 20px;
+  }
+  .login-form-section h2,
+  .register-form-section h2 {
+    font-size: 24px;
+  }
+}
+
+/* ---------- Typography on small screens ---------- */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 28px;
+    letter-spacing: -0.8px;
+    margin: 16px 0;
+  }
+  .media-title h1 {
+    font-size: 24px;
+  }
+}
+
+/* iOS Safari zooms the page when a focused field is under 16px */
+@media (max-width: 650px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Comfortable tap targets on touch screens */
+@media (pointer: coarse) {
+  .chip,
+  .engage-btn,
+  .menu-item,
+  .btn-pink,
+  .btn-grey,
+  .btn-danger {
+    min-height: 40px;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

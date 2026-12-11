@@ -16,6 +16,8 @@ import {
   Heart,
   House,
   Image as ImageIcon,
+  LogOut,
+  Menu,
   MessageCircle,
   User,
   Users,
@@ -77,6 +79,7 @@ function Home() {
   const navigate = useNavigate();
   const unreadCount = useUnreadMessages();
 
+  const [menuOpen, setMenuOpen] = useState(false);
   const [caption, setCaption] = useState("");
   const [posting, setPosting] = useState(false);
 
@@ -311,8 +314,7 @@ function Home() {
               <span className="icon-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>
             )}
           </button>
-          <span><button onClick={handleLogout}>Logout</button>
-      </span>
+          <span className="logout-desktop"><button onClick={handleLogout}>Logout</button></span>
           <div
             onClick={() => navigate("/profile")}
             style={{ cursor: "pointer" }}
@@ -320,14 +322,25 @@ function Home() {
           >
             <Avatar name={myName} url={myAvatarUrl} />
           </div>
+          <button
+            type="button"
+            className="nav-toggle"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+          >
+            <Menu size={22} />
+          </button>
         </div>
       </header>
+
+      {menuOpen && <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)} />}
 
       {/* Main Content */}
       <main className="main-layout">
 
         {/* Left Sidebar */}
-        <aside className="sidebar">
+        <aside className={`sidebar ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)}>
           <h3>Menu</h3>
 
           <div className="menu-item active" onClick={() => navigate("/home")}><House size={18} /> News Feed</div>
@@ -344,6 +357,9 @@ function Home() {
 
           <h3>Explore</h3>
           <div className="menu-item" onClick={() => navigate("/inspiration")}><Camera size={18} /> Wedding Inspiration</div>
+
+          <hr className="mobile-only" />
+          <div className="menu-item mobile-only" onClick={handleLogout}><LogOut size={18} /> Logout</div>
         </aside>
 
         {/* News Feed */}
