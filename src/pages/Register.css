@@ -217,6 +217,9 @@
 :root[data-theme="dark"] .register-welcome {
   background: #382936;
 }
+:root[data-theme="dark"] .register-welcome h1, .register-welcome p{
+  color: var(--text-color);
+}
 
 :root[data-theme="dark"] .register-form-section h2 {
   color: var(--text-color);
